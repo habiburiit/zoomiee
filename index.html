@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoomiee zombie cinema</title>
+<meta name="description" content="A realistic night-time zombie film and game set on real photographs of Kolkata: Howrah Bridge, Shyambazar, College Street, New Market, Park Street, Park Circus, Gariahat and Victoria Memorial. Viewers choose where the film goes, then play a first-person arcade game, tapping walking 3D-rendered zombies to feed them rosogollas. Bengali and English text, and a music player with seven Bengali and Indian classical tracks. By Habibur Rahaman. Zombie shooter, interactive movie, horror comedy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+:root{--black:#0c0708;--blood:#8f1414;--lamp:#ffb648;--bone:#f3e7d3;--dim:#bfae9c}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:var(--black);color:var(--bone);font:400 17px/1.55 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Galada,"Hind Siliguri","Noto Sans Bengali",cursive;font-weight:400;line-height:1.15;margin:0}h2{font-size:clamp(34px,5vw,48px)}p{margin:0}
+button{font:700 17px/1.2 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;min-height:48px;padding:8px 20px;border:0;border-radius:6px;background:var(--bone);color:#1a0d0b;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--blood);color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}[hidden]{display:none!important}
+.in{width:min(1180px,100% - 32px);margin-inline:auto}section{padding:clamp(36px,5vw,68px) 0}small{font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+#stage{position:relative;height:clamp(540px,94svh,880px);background:#000 url(img/howrah.webp) center/cover;overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}#stage.play #cv{touch-action:none}
+.lay{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column}.lay button{pointer-events:auto}
+#title{justify-content:flex-end;padding:0 max(5vw,18px) clamp(22px,5vh,54px);background:linear-gradient(transparent 35%,rgba(8,3,4,.9))}
+#title h1{font-size:clamp(58px,13vw,128px);line-height:1;color:#fff;text-shadow:0 0 34px rgba(190,20,20,.9),0 3px 0 #5d0b0b}
+#title .by{font-size:clamp(18px,2.6vw,24px);font-weight:600}#title .by span{color:var(--lamp)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#film{justify-content:flex-end;align-items:center;text-align:center;padding:0 16px 7%;background:linear-gradient(#000 0 7%,transparent 7% 64%,rgba(0,0,0,.72) 90%)}
+#sb{font-size:clamp(23px,3.6vw,36px);font-weight:600;line-height:1.35;text-shadow:0 2px 8px #000,0 0 3px #000;max-width:24em}#se{font-size:17px;color:#e9dac3;text-shadow:0 1px 5px #000;max-width:38em;margin-top:4px}
+#pick{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}#pick button{font-size:19px;padding:10px 24px}#pick small{display:block;color:inherit;font-weight:600}
+#top{pointer-events:none;position:absolute;top:0;left:0;right:0;display:flex;gap:8px;justify-content:flex-end;padding:10px 12px;z-index:3}#top button{pointer-events:auto;background:rgba(12,6,7,.78);color:var(--bone);font-size:15px;min-height:44px;padding:6px 14px}
+#hud{justify-content:space-between;padding:10px 12px}
+#hs{display:flex;flex-wrap:wrap;gap:2px 18px;align-self:flex-start;background:rgba(12,6,7,.74);border-radius:6px;padding:6px 14px;max-width:58%}#hs b{color:var(--lamp);font-size:20px}
+#wp{display:flex;gap:8px;justify-content:center;padding-bottom:6px}#wp button{background:rgba(12,6,7,.82);color:var(--bone);border:2px solid transparent;line-height:1.15;padding:6px 14px;flex:0 1 170px}#wp button[aria-pressed=true]{border-color:var(--lamp);color:#fff}#wp small{display:block}
+#say{position:absolute;left:0;right:0;top:24%;text-align:center;font:400 clamp(40px,8vw,78px)/1.1 Galada,"Hind Siliguri",cursive;color:#fff;text-shadow:0 0 26px #b31212,0 3px 8px #000;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px}#say.on{opacity:1}#say small{display:block;font:600 18px/1.4 "Hind Siliguri",sans-serif;color:#f6e6cf}
+#end{align-items:center;justify-content:center;text-align:center;background:rgba(10,3,4,.8);padding:20px;gap:6px}#end h2{font-size:clamp(42px,8vw,76px)}
+#top button[aria-pressed=false]{text-decoration:line-through;opacity:.6}
+@media(max-width:700px){#hud{padding-top:62px}#hs{max-width:100%}#top button{padding:6px 10px;font-size:14px}#title h1{margin:4px 0 8px}}
+</style>
+<main id="stage"><canvas id="cv" tabindex="0" aria-label="ছবি ও খেলার পর্দা. Film and game screen"></canvas>
+<div id="say" aria-live="polite"></div>
+<div id="title" class="lay"><p class="by">হাবিবুর রহমানের ছবি <span>A film and game by Habibur Rahaman</span></p><h1>জুমি Zoomiee</h1><p>কলকাতায় রাত দুটো তেরো। মরা মানুষেরা হাঁটছে, আর তাদের খিদে পেয়েছে মিষ্টির।</p><p><small>2:13 am in Kolkata. The dead are walking, and they want sweets.</small></p>
+<div class="row"><button class="go" id="bFilm">ছবি দেখো · Watch</button><button class="go" id="bPlay">খেলো · Play</button></div></div>
+<div id="film" class="lay" hidden><p id="sb" aria-live="polite"></p><p id="se"></p><div id="pick" hidden></div></div>
+<div id="hud" class="lay" hidden><div id="hs"></div><div id="wp"></div></div>
+<div id="end" class="lay" hidden></div>
+<div id="top"><button id="bSnd" aria-pressed="true" aria-label="শব্দ. Sound">শব্দ</button><button id="bMus" aria-pressed="true" aria-label="গান. Music">গান</button><button id="bPause" hidden>থামাও · Pause</button><button id="bHome" hidden>বেরোও · Exit</button></div>
+</main>
+<style>
+#places{background:#1b0c0c}#map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+#map button{position:relative;min-height:0;aspect-ratio:4/5;padding:0;overflow:hidden;text-align:left;background:#000;color:#fff;border-radius:8px}#map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}#map button:hover img{transform:scale(1.07)}
+#map span{position:absolute;inset:auto 0 0;padding:46px 14px 12px;background:linear-gradient(transparent,rgba(8,2,3,.93));font-weight:600;font-size:15px}#map strong{display:block;font:400 27px/1.15 Galada,"Hind Siliguri",cursive}#map i{font-style:normal;color:var(--lamp)}
+@media(max-width:820px){#map{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#map strong{font-size:23px}}
+</style>
+<section id="places"><div class="in"><h2>কোথায় লড়বে?</h2><p>Eight real places, from Shyambazar in the north to Gariahat in the south. Tap one to start there.</p><div id="map"></div></div></section>
+<style>
+#cast{background:linear-gradient(#1b0c0c,#3a0b0c 60%,#1a0708)}.show{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center;margin-top:12px}
+#turn{width:100%;height:min(560px,76vh);display:block;touch-action:pan-y;cursor:grab}#names{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}#names button{background:transparent;border:1px solid #a98a78;color:var(--bone);padding:6px 14px}#names button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#1a0d0b}
+#who h3{font-size:42px}#who p{margin-top:8px;font-size:19px}#who p+p{font-size:17px;color:var(--dim)}@media(max-width:760px){.show{grid-template-columns:minmax(0,1fr)}#turn{height:430px}}
+#how{background:var(--lamp);color:#1a0d0b}#how .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 40px}#how h2{grid-column:1/-1}#how h3{font-size:29px}
+footer{padding:36px 0 48px;font-size:15px;color:var(--dim)}footer h3{font-size:32px;color:var(--bone)}footer a{color:var(--bone)}footer ul{padding:0;margin:14px 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 28px}
+</style>
+<section id="cast"><div class="in"><h2>এদের চেনো?</h2><p>Drag to turn them around. Tap a name to hear its voice.</p><div class="show"><canvas id="turn" role="img" aria-label="ঘোরানো যায় এমন জম্বি. A zombie you can rotate"></canvas><div><div id="names"></div><div id="who" aria-live="polite"></div><div class="row"><button class="go" id="bFeed">রসগোল্লা খাওয়াও · Feed</button></div></div></div></div></section>
+<style>
+#songs{background:linear-gradient(rgba(20,6,10,.72),rgba(20,6,10,.95) 75%),url(img/t_parkstreet.webp) center top/cover}
+#dance{display:block;width:100%;height:clamp(190px,34vw,360px);margin-top:10px;cursor:pointer}
+.juke{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 44px;margin-top:22px}
+#list{display:grid;gap:8px;align-content:start}#list button{text-align:left;background:rgba(12,5,7,.72);color:var(--bone);min-height:60px;padding:8px 16px;border:1px solid transparent}#list strong{display:block;font:400 24px/1.25 Galada,"Hind Siliguri",cursive}#list small{font-weight:400}#list button[aria-pressed=true]{background:var(--lamp);color:#1a0d0b}#list button[aria-pressed=true] small{color:#3a210c}
+#now{min-height:190px}#now h3{font-size:clamp(34px,5vw,44px)}#now p{margin-top:6px}#now p:nth-of-type(n+2){color:#dbcab6}
+#words{list-style:none;padding:0;margin:16px 0 0;font-size:20px;line-height:1.6}#words li{transition:color .2s}#words li.on{color:var(--lamp);font-weight:700}
+.bar{display:flex;align-items:center;gap:12px;margin-top:14px}input[type=range]{flex:1;height:44px;accent-color:var(--lamp);margin:0}
+@media(max-width:760px){.juke{grid-template-columns:minmax(0,1fr)}.juke>div:last-child{order:-1}}
+</style>
+<section id="songs"><div class="in"><h2>গানের আসর</h2><p>Seven tracks on sitar, bansuri, harmonium, dotara and tabla. Tap a dancer to turn them human.</p><canvas id="dance" role="img" aria-label="গানের তালে নাচছে জম্বিরা. Zombies dancing to the music"></canvas>
+<div class="juke"><div id="list"></div><div><div id="now" aria-live="polite"></div>
+<div class="bar"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="গানের কোথায় আছো. Position in the track"><span id="tm">০:০০ / ০:০০</span></div>
+<div class="row"><button id="bPrev">আগের · Previous</button><button class="go" id="bGo">বাজাও · Play</button><button id="bNext">পরের · Next</button></div>
+<label class="bar" for="vol">গানের জোর · Volume <input id="vol" type="range" min="0" max="100" value="80"></label>
+<div class="row"><button id="bAuto" hidden>ছবির সঙ্গে বাজুক · Back to automatic</button></div><ul id="words" hidden></ul></div></div></div></section>
+<section id="how"><div class="in"><h2>কীভাবে খেলবে</h2>
+<div><h3>মুখে মারো</h3><p>Tap a zombie to throw a rosogolla. Hit the mouth and it counts triple. Your finger or mouse is also your torch.</p></div>
+<div><h3>ফুচকা</h3><p>One throw hits three zombies near each other. Catch the glowing plates that fed zombies drop to get more. Keys 1 and 2 switch.</p></div>
+<div><h3>মিষ্টি দই</h3><p>Feeds everyone on the street at once. Worth keeping for the Zamindar at Victoria. Key 3, or press the button.</p></div>
+</div></section>
+<footer><div class="in"><h3>হাবিবুর রহমান · Habibur Rahaman</h3><p>Story, film and game. Purano Sei Diner Kotha is Rabindranath Tagore's (1885); the other six pieces and the rosogolla lyrics are original, arranged on a computer from sampled instruments. Zombies are 3D renders, not real people, built on the MakeHuman base model (CC0).</p><ul id="cred"></ul><p>Photos from Wikimedia Commons, cropped, regraded, sharpened and animated, with zombies and effects added. The moving camera uses depth estimated by MiDaS. The taxi was cut out, darkened, and its windows and number plate covered. The Shyambazar, New Market and Gariahat photos were taken by day and darkened to night. Photos under a ShareAlike licence, as adapted here, stay under that same licence.</p><p>Instrument samples: sitar, bansuri, shehnai, harmonium, violin, cello and choir from the <a href="https://github.com/gleitz/midi-js-soundfonts">Musyng Kite soundfont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, retuned and mixed. Tabla from <a href="https://github.com/sonic-pi-net/sonic-pi">Sonic Pi</a> and dotara, drums and bells from <a href="https://github.com/sgossner/VCSL">VCSL</a>, both CC0. The tracks are shared under CC BY-SA 3.0.</p></div></footer>
+<script src="atlas.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)},rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),TAU=Math.PI*2;
+const cv=$('cv'),c=cv.getContext('2d');let W=800,H=600,DPR=1;
+/* hz: where feet stand in the photo, f: focus point */
+const PL=[
+ {k:'howrah',bn:'হাওড়া ব্রিজ',en:'Howrah Bridge',z:'গঙ্গার ঘাট',hz:0.6,f:.5,t:'70,25,0',q:10,a:'Apoorva Karlekar',l:'CC BY-SA 4.0',u:'by-sa/4.0',s:'Howrah_bridge_at_night.jpg',say:'জল থেকে উঠছে!'},
+ {k:'shyambazar',bn:'শ্যামবাজার পাঁচমাথা',en:'Shyambazar five-point',z:'উত্তর',hz:0.7,cars:1,f:.5,t:'20,24,60',q:14,a:'Biswarup Ganguly',l:'CC BY 3.0',u:'by/3.0',s:'Shyambazar_Five-point_Crossing_-_Kolkata_2012-05-19_3094.JPG',say:'পাঁচ দিক থেকে!'},
+ {k:'college',bn:'কলেজ স্ট্রিট',en:'College Street',z:'উত্তর',hz:0.8,f:.34,t:'60,40,10',q:16,rain:1,a:'Abhinaba Basu',l:'CC BY 2.0',u:'by/2.0',s:'Kolkata,_College_street_from_above.jpg',say:'বই ফেলে পালাও!'},
+ {k:'newmarket',bn:'নিউ মার্কেট',en:'New Market',z:'মধ্য',hz:0.98,cars:1,f:.36,t:'50,12,20',q:18,a:'Dipankar999',l:'CC BY-SA 4.0',u:'by-sa/4.0',s:'S-S-Hogg-Market-Kolkata-Dec-2018.jpg',say:'দোকান বন্ধ!'},
+ {k:'parkstreet',bn:'পার্ক স্ট্রিট',en:'Park Street',z:'মধ্য',hz:0.95,cars:1,f:.45,t:'40,30,70',q:20,a:'Amartyabag',l:'CC BY-SA 3.0',u:'by-sa/3.0',s:'Christmas_Lights_Park_Street,_Kolkata_3.jpg',say:'নতুন বছরের ভিড়!'},
+ {k:'parkcircus',bn:'পার্ক সার্কাস সেভেন পয়েন্ট',en:'Park Circus 7 point',z:'দক্ষিণ',hz:0.86,cars:1,f:.62,t:'30,20,80',q:22,rain:1,a:'Biswarup Ganguly',l:'CC BY 3.0',u:'by/3.0',s:'Park_Circus_Seven-point_Crossing_-_Kolkata_20170922180520.jpg',say:'সাত দিক থেকে!'},
+ {k:'gariahat',bn:'গড়িয়াহাট',en:'Gariahat',z:'দক্ষিণ',hz:0.66,cars:1,f:.52,t:'20,22,55',q:24,a:'Billjones94',l:'CC BY-SA 4.0',u:'by-sa/4.0',s:'Gariahat_Road_and_Flyover_at_Rashbehari_Avenue_crossing,_in_Kolkata.jpg',say:'সেল শেষ!'},
+ {k:'victoria',bn:'ভিক্টোরিয়া',en:'Victoria Memorial',z:'ময়দান',hz:0.86,f:.55,t:'28,26,50',q:18,boss:1,a:'Mridulaghanty',l:'CC BY-SA 4.0',u:'by-sa/4.0',s:'Victoria_memorial_in_evening_lights.jpg',say:'জমিদার আসছেন!'}];
+const Z={tarun:{bn:'ট্রাম তরুণ',en:'Tram Tarun',hp:3,sp:.095,a:'শেষ ট্রামের কন্ডাক্টর। মরে গিয়েও বলেন, "খুচরো দিন!"',b:'Conductor of the last tram. Still asks for exact change.'},
+ bablu:{bn:'বইপাড়ার বাবলু',en:'Boi Para Bablu',hp:3,sp:.085,a:'এম এ পরীক্ষার আগের রাত থেকে জেগে আছে। এখন আর ঘুম আসে না।',b:'Has been awake since the night before his MA exam.'},
+ ghoshal:{bn:'গোলকিপার ঘোষাল',en:'Goalie Ghoshal',hp:2,sp:.17,a:'পাড়ার ফুটবলের তারকা। সবার আগে দৌড়ে আসে।',b:'Para football star. The fastest one on the street.'},
+ didi:{bn:'লালপাড় দিদি',en:'Lal Par Didi',hp:3,sp:.11,a:'গড়িয়াহাটের সেলে শেষ শাড়িটা উনিই পেয়েছিলেন।',b:'She got the last sari in the Gariahat sale.'},
+ dadu:{bn:'বড় দাদু',en:'Boro Dadu',hp:5,sp:.062,a:'চব্বিশ ডিগ্রিতেই মাঙ্কি ক্যাপ। ধীর, কিন্তু সহজে থামেন না।',b:'Monkey cap on at 24 degrees. Slow, but hard to stop.'},
+ zamindar:{bn:'জমিদার মশাই',en:'The Zamindar',hp:24,sp:.03,a:'দুশো বছরের খিদে। শুধু রসগোল্লায় এঁর মন ভরে না।',b:'Two hundred years of hunger. The boss at Victoria.'}},ZK=Object.keys(Z);
+/* images */
+const IM={};const load=(k,src)=>IM[k]||(IM[k]=new Promise(r=>{const i=new Image();i.onload=()=>{IM['_'+k]=i;r(i)};let n=0,own='';const plain=()=>{i.src=src+(n>1?'?r='+n:'')};i.onerror=()=>{if(own){own='';n=1;plain()}else if(n++<3)setTimeout(plain,500*n);else r(null)};
+ /* read through fetch first: inside a sandboxed frame only such pictures may be used by WebGL */
+ fetch(src).then(q=>{if(!q.ok)throw 0;return q.blob()}).then(b=>{own=URL.createObjectURL(b);i.src=own}).catch(plain)}));const im=k=>IM['_'+k];
+const needP=k=>Promise.all([load(k,`img/${k}.webp`),load('d_'+k,`img/d_${k}.webp`)]),needZ=k=>Promise.all([load('w_'+k,`img/w_${k}.webp`),load('h_'+k,`img/h_${k}.webp`)]);
+
+/* scene layout: photo on top, wet reflected ground below */
+let bg=null,S=null,pan=0,ptr={x:.5,y:.6},torch={x:.5,y:.6};
+function scene(p,far=.66){if(W<H)far-=.06;const i=im(p.k);if(!i)return null;const key=p.k+W+'x'+H+far;if(S&&S.key==key)return S;
+ const fy=H*(W<H?far+.02:far),s=Math.max(fy/(p.hz*i.height),W*1.16/i.width)*1.03,pw=i.width*s,ph=i.height*s,y0=fy-p.hz*ph,b=bg||(bg=document.createElement('canvas')),r=gl?.05:Math.min(1,1700/pw);b.width=Math.ceil(pw*r);b.height=Math.ceil(H*r);const g=b.getContext('2d');g.scale(r,r);g.fillStyle='#08070a';g.fillRect(0,0,pw,H);g.drawImage(i,0,y0,pw,ph);const yb=y0+ph;
+ if(yb<H){g.save();g.beginPath();g.rect(0,yb-1,pw,H);g.clip();g.translate(0,2*yb);g.scale(1,-1);g.globalAlpha=.42;for(let n=0;n<3;n++){g.globalAlpha=.3/(n+1);g.drawImage(i,(n-1)*3,y0-n*9,pw,ph)}g.restore();
+  for(let y=yb;y<H;y+=3){const d=(y-yb)/(H-yb);g.fillStyle=`rgba(${p.t},${.10+.10*rnd(y)})`;g.fillRect(rnd(y*3)*pw*.4,y,pw*(.3+rnd(y*7)*.7),1.2+d*2)}
+  const q=g.createLinearGradient(0,yb-14,0,H);q.addColorStop(0,'rgba(5,4,7,.55)');q.addColorStop(.12,'rgba(5,4,7,.1)');q.addColorStop(1,'rgba(5,4,7,.72)');g.fillStyle=q;g.fillRect(0,yb-14,pw,H)}
+ return S={key,p,pw,ph,y0,fy,r}}
+/* moving 3D camera: a depth map (estimated with MiDaS) bends each photo as the camera travels; water, clouds, lights and wet road move in the same shader */
+const cam={x:0,y:0,z:0};let gl=null,gc=null,prog=null,U={},TXC=new Map();
+const FS=`precision highp float;uniform sampler2D uT,uD;uniform vec2 uR;uniform vec4 uQ;uniform vec3 uC,uG,uH;uniform float uS,uF,uW,uB,uK;
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.5+n(p*2.1+7.)*.27+n(p*4.3+3.)*.15+n(p*8.7)*.08;}
+float A3(vec2 p,float k){return texture2D(uD,vec2(p.x,(clamp(p.y,.004,.996)+k)/3.)).r;}
+void main(){vec2 P=vec2(gl_FragCoord.x,uR.y*uF-gl_FragCoord.y)/uF;vec2 q=(P-uQ.xy)/uQ.zw;float yb=uQ.y+uQ.w,A=uR.x/uQ.z,Ay=uR.x/uQ.w;vec2 c0=vec2((uR.x*.5-uQ.x)/uQ.z,uC.z*0.+uH.z);
+ float z=uC.z,d=1.,gr=0.,k=0.;vec2 v;
+ vec2 t1=c0+(q-c0)/(1.+z*.40)-vec2(uC.x*.030*A,uC.y*.012*Ay);
+ if(t1.y>1.){gr=1.;k=clamp((P.y-yb)/max(uR.y-yb,1.),0.,1.);float w=fb(vec2(P.x*.010/(.25+k),P.y*.05/(.25+k)+uS*(uW>.5?.9:.10)));v=vec2(t1.x+(w-.5)*(.012+.045*k),1.-(t1.y-1.)*.75+(w-.5)*.05);v.y=clamp(v.y,.02,.995);}
+ else{v=q;for(int i=0;i<9;i++){d=A3(v,0.);vec2 m=c0+(q-c0)/(1.+z*(.06+.34*d))-vec2(uC.x*.030*A,uC.y*.012*Ay)*d;v=mix(v,m,.72);}}
+ v=clamp(v,vec2(.002),vec2(.998));float wy=(uW>.5&&v.y>.585)?clamp((v.y-.585)*2.4,0.,1.)+k:0.;
+ if(wy>0.){float a=v.y*330./(.3+wy)+uS*2.4+sin(v.x*41.+uS*.9)*1.6;v+=vec2(sin(a)*.0026*(.3+wy*1.6),cos(a*.8)*.0030*(.25+wy));}
+ vec3 c=texture2D(uT,v).rgb;vec3 x=vec3(0.,A3(v,1.),A3(v,2.));float sk=gr>.5?0.:x.g;
+ if(wy>0.)c*=.72+.95*n(vec2(v.x*120.+uS*.5,v.y*300./(.4+wy)+uS*2.1));
+ if(sk>.01){float f=fb(vec2(v.x*3.2+uS*.035,v.y*6.-uS*.006)),g=smoothstep(.40,.78,f);c+=sk*g*(c*.95+vec3(.035,.03,.04));c*=1.-sk*.28*smoothstep(.5,.25,f);vec2 sg=v*vec2(uQ.z,uQ.w)/5.,cl=floor(sg);vec2 so=fract(sg)-.5;float st=step(.9965,h(cl+5.))*smoothstep(.34,.05,length(so));c+=sk*st*(1.-g)*(.35+.35*sin(uS*3.+h(cl)*60.))*vec3(.85,.9,1.);c+=sk*uB*(.25+f*.9)*vec3(.55,.62,.95);}
+ vec2 ce=v*vec2(150.,85.);float tf=uS*3.2,fl=mix(n(ce+17.*floor(tf)),n(ce+17.*floor(tf)+17.),smoothstep(0.,1.,fract(tf)));fl=smoothstep(.2,.8,fl);c*=1.+x.b*uK*(fl-.42)*1.25;
+ vec2 e=(v-uH.xy)*vec2(5.,7.);c+=c*vec3(1.,.82,.55)*exp(-dot(e,e))*uG.r*(1.-sk)*1.7;
+ if(gr>.5){if(uW<.5){float t=n(vec2(P.x*.35,P.y*.9/(.3+k)))*.5+n(P*.06)*.5;c=c*(.55-.22*k)*(.75+t*.5)+vec3(.030,.028,.036)*(.5+t);c*=smoothstep(0.,.05,k)*.45+.55;}else c*=1.-.35*k;}
+ c*=1.+uB*.35;gl_FragColor=vec4(c,1.);}`;
+function initGL(){try{gc=document.createElement('canvas');gl=gc.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return;const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw gl.getProgramInfoLog(prog);gl.useProgram(prog);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);for(const u of['uT','uD','uR','uQ','uC','uG','uH','uS','uF','uW','uB','uK'])U[u]=gl.getUniformLocation(prog,u);gl.uniform1i(U.uT,0);gl.uniform1i(U.uD,1);gc.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});gc.addEventListener('webglcontextrestored',()=>{TXC.clear();initGL()})}catch(e){console.warn('Zoomiee: no WebGL camera',e);gl=null}}
+function tex(k){let t=TXC.get(k);if(t){TXC.delete(k);TXC.set(k,t);return t}const up=i=>{const o=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o);for(const[p,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,p,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);return o};t=[up(im(k)),up(im('d_'+k))];TXC.set(k,t);if(TXC.size>3){const[o,v]=TXC.entries().next().value;v.forEach(x=>gl.deleteTexture(x));TXC.delete(o)}return t}
+function drawBg(s,zoom=1){const p=s.p,i=im(p.k),sl=Math.max(0,s.pw-W),m=Math.min(sl*.25,70);cam.z=still?.25:clamp((zoom-1)*6,0,1.3);cam.x=still?0:Math.sin(clock*.27)*.75+pan*.8;cam.y=still?0:Math.sin(clock*.36)*.7;
+ const x=-clamp(sl*p.f+pan*m,sl*.06,sl*.94);
+ if(!gl||!im('d_'+p.k)){c.save();c.translate(W/2,s.fy);c.scale(1+cam.z*.12,1+cam.z*.12);c.translate(-W/2,-s.fy);c.drawImage(bg,x,0,s.pw,H);c.restore();return}
+ try{draw3D(s,p,x)}catch(e){console.warn('Zoomiee: 3D camera off, using the flat picture',e);gl=null;S=null}}
+function draw3D(s,p,x){const gw=cv.width,gh=cv.height;if(gc.width!=gw||gc.height!=gh){gc.width=gw;gc.height=gh}const[t,d]=tex(p.k),car=carAt(p);gl.viewport(0,0,gw,gh);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,d);gl.uniform2f(U.uR,W,H);gl.uniform4f(U.uQ,x,s.y0,s.pw,s.ph);gl.uniform3f(U.uC,cam.x,cam.y,cam.z);gl.uniform1f(U.uS,still?4:clock);gl.uniform1f(U.uF,gh/H);gl.uniform1f(U.uW,p.k=='howrah'?1:0);gl.uniform1f(U.uB,still?0:Math.max(0,bolt));gl.uniform1f(U.uK,still?0:p.k=='parkstreet'||p.k=='parkcircus'?1.15:.5);
+ const sw=(clock*.11+.3)%1.6-.3;gl.uniform3f(U.uG,still||p.k=='howrah'||p.k=='victoria'?0:.75,0,0);gl.uniform3f(U.uH,car?clamp((zx(car.x,car.z)+W*.12-x)/s.pw,0,1):sw,p.hz-.05,p.hz);gl.drawArrays(gl.TRIANGLES,0,3);c.drawImage(gc,0,0,W,H)}
+const nearH=()=>Math.min(H*1.2,W*1.75),cs=z=>1+cam.z*(.06+.34*(.35+.65*z)),zy=(s,z)=>s.fy+(H*1.14-s.fy)*z**1.6*cs(z)+cam.y*.006*W*z,zh=z=>lerp(.13,1,z**1.5)*nearH()*cs(z),zx=(x,z)=>W/2+(x-.5)*W*lerp(.72,.8,z)*cs(z)+cam.x*.03*W*(.2+.65*z);
+/* a real Kolkata taxi driving away down the road */
+function carAt(p){if(!p.cars||still)return null;const T=9.5,u=((clock+3)%T)/4.2;if(u>=1)return null;const v=1-u,g=mode=='game';return{u,z:.015+(g?.5:1.15)*v**2.1,x:lerp(-.75,.74,1-v**1.7)}}
+function traffic(s,p,front){const i=im('taxi'),k=carAt(p);if(!i||!k||(k.z>.5)!=front)return;const h=zh(k.z)*1.06,w=h*i.width/i.height,x=zx(k.x,k.z),y=zy(s,k.z)+Math.sin(clock*23)*h*.0035,a=Math.min(1,(1-k.u)*5);c.save();c.translate(x-w*.66,y-h*.865);c.globalAlpha=.55*a;c.fillStyle='#000';c.beginPath();c.moveTo(w*.03,h*.86);c.lineTo(w*.40,h*1.01);c.lineTo(w*.98,h*.72);c.lineTo(w*.70,h*.62);c.fill();c.globalAlpha=.13*a;c.save();c.translate(0,h*1.93);c.scale(1,-1);c.drawImage(i,0,0,w,h);c.restore();for(let g=3;g;g--){c.globalAlpha=.16*a;c.drawImage(i,-w*.022*g,h*.006*g,w,h)}c.globalAlpha=a;c.drawImage(i,0,0,w,h);c.restore();glow(x-w*.60,y-h*.33,h*.34,.35*a)}
+function boats(s){if(still)return;for(let n=0;n<2;n++){const z=.03+n*.10,w=zh(z)*(1.9),x=((clock*(.012+n*.007)+n*.55+.1)%1.5-.25)*W,y=zy(s,z)+Math.sin(clock*1.1+n)*w*.012;c.save();c.translate(x,y);c.rotate(Math.sin(clock*.9+n*2)*.02);c.fillStyle='#050304';c.beginPath();c.moveTo(-w*.55,-w*.10);c.quadraticCurveTo(0,w*.07,w*.6,-w*.15);c.quadraticCurveTo(0,w*.02,-w*.55,-w*.10);c.fill();c.beginPath();c.moveTo(-w*.22,-w*.03);c.quadraticCurveTo(-w*.02,-w*.24,w*.2,-w*.03);c.fill();c.fillRect(w*.33,-w*.26,w*.022,w*.2);c.beginPath();c.arc(w*.341,-w*.275,w*.022,0,TAU);c.fill();c.restore();glow(x-w*.24,y-w*.09,w*.20,.75+.2*Math.sin(clock*7+n));c.fillStyle='rgba(255,190,90,.25)';for(let j=0;j<6;j++)c.fillRect(x-w*.24-w*.05+Math.sin(clock*3+j)*w*.03,y+w*(.03+j*.035),w*.1,1.4)}}
+/* sprite: cell info from atlas.js: ATLAS[k]={cw,ch,n,cols,hx,hy,hh} */
+function spr(k,fr,x,y,h,o={}){const A=ATLAS[k],i=im((o.human?'h_':'w_')+k);if(!i)return;const w=h*A.cw/A.ch,a=o.a??1;c.save();c.translate(x,y);
+ if(!o.noground){c.globalAlpha=a*.5;c.fillStyle='#000';c.beginPath();c.ellipse(0,-h*.01,h*.17,h*.03,0,0,TAU);c.fill();if(h<H*.7&&o.ref!==0){c.globalAlpha=a*.15;c.save();c.scale(1,-.6);put(i,A,fr,w,h,o);c.restore()}}
+ c.globalAlpha=a;if(o.rot)c.rotate(o.rot);if(o.sx)c.scale(o.sx,1/o.sx);put(i,A,fr,w,h,o);c.restore()}
+function put(i,A,fr,w,h,o){if(o.human)c.drawImage(i,-w/2,-h,w,h);else{const N=A.n||12;fr=((fr*N/12)%N+N)%N;const f=Math.floor(fr),q=fr-f,a=c.globalAlpha,one=f=>c.drawImage(i,(f%A.cols)*A.cw,Math.floor(f/A.cols)*A.ch,A.cw,A.ch,-w/2,-h,w,h);one(f);if(q>.15&&h>H*.22){c.globalAlpha=a*q;one((f+1)%N);c.globalAlpha=a}}}
+/* fog, rain, grain */
+const puff=document.createElement('canvas');puff.width=puff.height=128;{const g=puff.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(190,195,210,.5)');q.addColorStop(1,'rgba(190,195,210,0)');g.fillStyle=q;g.fillRect(0,0,128,128)}
+const grain=document.createElement('canvas');grain.width=grain.height=160;{const g=grain.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=7}g.putImageData(d,0,0)}
+const dk=document.createElement('canvas');
+function fog(s,t,a=1){for(let i=0;i<11;i++){const w=W*(.5+rnd(i)*.5),x=((rnd(i+5)*(W+w)+t*(9+rnd(i+2)*16)*(i%2?1:-1))%(W+w)+W+w)%(W+w)-w;c.globalAlpha=a*(.05+rnd(i+8)*.07);c.drawImage(puff,x,s.fy-H*.09+rnd(i+3)*H*.3,w,H*.2)}c.globalAlpha=1}
+function wet(t){c.strokeStyle='rgba(190,205,230,.28)';c.lineWidth=1.1;c.beginPath();for(let i=0;i<90;i++){const sp=1.1+rnd(i),y=((rnd(i+40)+t*sp*1.5)%1)*H*1.1-20,x=(rnd(i)*W*1.1+y*.07)%W;c.moveTo(x,y);c.lineTo(x-2.5,y+15+sp*9)}c.stroke()}
+function dark(a,r,cone=1){const q=4,w=dk.width=Math.ceil(W/q),h=dk.height=Math.ceil(H/q),g=dk.getContext('2d');g.fillStyle=`rgba(4,3,9,${a})`;g.fillRect(0,0,w,h);if(cone){g.globalCompositeOperation='destination-out';const x=torch.x*w,y=torch.y*h,R=r*Math.max(w,h*.8),k=g.createRadialGradient(x,y,0,x,y,R);k.addColorStop(0,'rgba(0,0,0,1)');k.addColorStop(.45,'rgba(0,0,0,.8)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.fillRect(0,0,w,h)}
+ c.drawImage(dk,0,0,W,H);if(cone){c.globalCompositeOperation='lighter';const x=torch.x*W,y=torch.y*H,R=r*Math.max(W,H*.8)*.8,k=c.createRadialGradient(x,y,0,x,y,R);k.addColorStop(0,'rgba(255,226,170,.15)');k.addColorStop(1,'rgba(255,226,170,0)');c.fillStyle=k;c.fillRect(x-R,y-R,R*2,R*2);c.globalCompositeOperation='source-over'}}
+function lens(){const q=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.72);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.42)');c.fillStyle=q;c.fillRect(0,0,W,H);const x=still?0:Math.random()*160,y=still?0:Math.random()*160;for(let a=-x;a<W;a+=160)for(let b=-y;b<H;b+=160)c.drawImage(grain,a,b)}
+let bolt=0;const flash=()=>{if(bolt>0&&!still){c.fillStyle=`rgba(205,220,255,${bolt*.3})`;c.fillRect(0,0,W,H)}};
+function ball(x,y,r,kind){c.save();c.translate(x,y);if(kind=='f'){const q=c.createRadialGradient(-r*.3,-r*.4,r*.1,0,0,r);q.addColorStop(0,'#f3c982');q.addColorStop(.6,'#b9742c');q.addColorStop(1,'#5c2f0d');c.fillStyle=q}else{const q=c.createRadialGradient(-r*.35,-r*.4,r*.05,0,0,r);q.addColorStop(0,'#fff');q.addColorStop(.55,'#efe7d6');q.addColorStop(1,'#a08f79');c.fillStyle=q}c.beginPath();c.arc(0,0,r,0,TAU);c.fill();if(kind=='f'){c.fillStyle='#2a1607';c.beginPath();c.ellipse(0,-r*.55,r*.42,r*.24,0,0,TAU);c.fill()}c.restore()}
+function lunge(u){const i=im('lunge');if(!i)return;const f=clamp(Math.floor(u*10),0,9),s=Math.max(W*.95,H*.98)*(1+u*.25),x=(W-s)/2+(still?0:Math.sin(clock*80)*9*u);c.drawImage(i,(f%5)*i.width/5,Math.floor(f/5)*i.height/2,i.width/5,i.height/2,x,H-s*.98,s,s)}
+
+/* film */
+const grp=(list)=>(s,t,T)=>{for(const[k,x,z0,z1,d=0]of list){const u=clamp((t-d)/T,0,1);if(t>=d-.01||d==0){const z=lerp(z0,z1,u);spr(k,t*Z[k].sp*75+x*9,zx(x,z),zy(s,z),zh(z),{a:clamp((t-d)*1.5+(d?0:1),0,1),rot:hit.k==k?Math.sin(clock*40)*.05*hit.a:0});spots.push({k,x:zx(x,z),y:zy(s,z),h:zh(z)})}}};
+const SH={
+ open:{p:0,d:5,bn:'হাবিবুর রহমান নিবেদিত',en:'Habibur Rahaman presents',dark:.82,z:[1.25,1.12],n:'rise'},
+ rise:{p:0,d:8,bn:'রাত দুটো তেরো। হুগলির জল থেকে কারা যেন উঠে আসছে।',en:'2:13 am. Someone is climbing out of the Hooghly.',z:[1.12,1],water:1,n:'face'},
+ face:{p:0,d:5,bn:'ওদের খিদে পেয়েছে।',en:'They are hungry.',close:'didi',n:'way'},
+ way:{p:0,pick:[['উত্তরে','North','shyam'],['দক্ষিণে','South','park7']],bn:'কোন দিকে পালাবে?',en:'Which way do you run?',z:[1,1.03],water:2},
+ shyam:{p:1,d:8,bn:'শ্যামবাজার পাঁচমাথার মোড়। পাঁচটা রাস্তা, পাঁচ দিক থেকেই ওরা আসছে।',en:'Shyambazar. Five roads, and they are coming down all five.',z:[1,1.1],g:grp([['tarun',.3,.05,.4],['bablu',.5,0,.5],['didi',.7,.1,.45],['dadu',.15,.2,.5],['ghoshal',.88,0,.62,1]]),n:'college'},
+ college:{p:2,d:8,rain:1,bn:'কলেজ স্ট্রিট। বইপাড়ায় আজ কেউ দরাদরি করছে না।',en:'College Street. Nobody is bargaining over books tonight.',z:[1.08,1],g:grp([['bablu',.55,.15,.72],['tarun',.25,.1,.4],['didi',.8,0,.35]]),n:'market'},
+ park7:{p:5,d:8,rain:1,bn:'পার্ক সার্কাস সেভেন পয়েন্ট। সাতটা রাস্তা, একটাও ফাঁকা নেই।',en:'Park Circus. Seven roads, and not one of them is clear.',z:[1,1.1],g:grp([['ghoshal',.5,0,.7],['didi',.25,.05,.42],['tarun',.75,.1,.5],['bablu',.92,0,.4],['dadu',.08,.2,.45]]),n:'garia'},
+ garia:{p:6,d:8,bn:'গড়িয়াহাট। সেল চলছে, কিন্তু খদ্দেররা মৃত।',en:'Gariahat. The sale is still on, but the customers are dead.',z:[1.1,1],g:grp([['didi',.5,.1,.74],['dadu',.22,.15,.4],['didi',.78,0,.35],['tarun',.93,.1,.5]]),n:'market'},
+ market:{p:3,d:7,bn:'নিউ মার্কেটের সামনে তুমি একা। হাতে শুধু এক হাঁড়ি রসগোল্লা।',en:'Outside New Market, you are alone with one pot of rosogollas.',z:[1,1.07],g:grp([['tarun',.5,0,.45]]),n:'what'},
+ what:{p:3,pick:[['রসগোল্লা ছোড়ো','Throw a rosogolla','throw'],['দৌড়াও','Run','run']],bn:'ও একদম সামনে। কী করবে?',en:'He is right in front of you. What do you do?',z:[1.07,1.1],g:(s,t)=>grp([['tarun',.5,.45,.6]])(s,t,6)},
+ run:{p:3,d:2.4,bn:'',en:'',boo:1,dark:.6,n:'what2'},
+ what2:{p:3,pick:[['রসগোল্লা ছোড়ো','Throw a rosogolla','throw']],bn:'দৌড়ে লাভ নেই। ওরা তোমার চেয়ে ক্ষুধার্ত।',en:'Running is no use. They want it more than you do.',z:[1.07,1.1],g:(s,t)=>grp([['tarun',.5,.5,.62]])(s,t,6)},
+ throw:{p:3,d:7,bn:'মিষ্টি মুখে পড়তেই তরুণের চোখে আলো ফিরল।',en:'One bite, and the light came back into Tarun\'s eyes.',z:[1.1,1.12],cure:1,n:'street'},
+ street:{p:4,d:8,bn:'পার্ক স্ট্রিটে আলো জ্বলে উঠল। একে একে সবাই আবার মানুষ।',en:'The lights came on in Park Street. One by one, they were people again.',z:[1,1.08],g:s=>{[['bablu',.15,.42],['didi',.37,.5],['tarun',.62,.52],['ghoshal',.86,.45]].forEach(([k,x,z])=>spr(k,0,zx(x,z),zy(s,z),zh(z)*.96,{human:1}))},n:'last'},
+ last:{p:7,d:8,bn:'শুধু ভিক্টোরিয়ায় একজন এখনও বাকি। তাঁর খিদে দুশো বছরের।',en:'Only one is left, at Victoria. He has been hungry for two hundred years.',bolt:1,z:[1,1.12],g:grp([['zamindar',.5,0,.68]]),n:'fin'},
+ fin:{p:7,pick:[['খেলা শুরু','Play the game','@game'],['আবার দেখো','Watch again','open']],bn:'এবার তোমার পালা।',en:'Your turn. Written and made by Habibur Rahaman.',z:[1.12,1.14],g:(s,t)=>grp([['zamindar',.5,.68,.72]])(s,t,8)}};
+let mode='title',run=true,clock=0,ft=0,sh=null,shk='',hit={k:'',a:0},spots=[],G=null,LV=0,best={};try{best=JSON.parse(localStorage.getItem('zoomiee-stars')||'{}')}catch{}
+function go(k){if(k=='@game')return startGame(7);shk=k;sh=SH[k];ft=0;spots=[];$('sb').textContent=sh.bn;$('se').textContent=sh.en;needP(PL[sh.p].k);const P=$('pick');P.hidden=!sh.pick;P.replaceChildren(...(sh.pick||[]).map(([b,e,n])=>{const x=document.createElement('button');x.className='go';x.textContent=b;const m=document.createElement('small');m.textContent=e;x.append(m);x.onclick=()=>{wake();go(n)};return x}));CUE[k]?.();speak(sh.bn)}
+function drawFilm(d){const p=PL[sh.p],s=scene(p);if(!s)return;const T=sh.d||8,u=clamp(ft/T,0,1),zo=sh.z?(sh.pick?lerp(sh.z[0],sh.z[1],clamp(ft/5,0,1)):sh.z[1]>sh.z[0]?lerp(1,1.19,u):lerp(1.19,1,u)):1.05;spots=[];drawBg(s,zo);
+ if(sh.water)[['tarun',.3,.34,.5],['didi',.5,.5,1.6],['bablu',.72,.4,2.6],['dadu',.12,.3,3.4]].forEach(([k,x,z,dl])=>{const e=sh.water==2?1:ease((ft-dl)/3.2),y=zy(s,z),h=zh(z)*1.15,X=zx(x,z);if(e<=0)return;c.save();c.beginPath();c.rect(0,0,W,y);c.clip();spr(k,clock*4,X,y+h*(1-.72*e),h,{noground:1});c.restore();c.save();c.beginPath();c.rect(0,y,W,H);c.clip();c.globalAlpha=.22;c.translate(0,2*y);c.scale(1,-1);spr(k,clock*4,X+Math.sin(clock*3)*3,y+h*(1-.72*e),h,{noground:1,a:.22});c.restore();c.strokeStyle='rgba(255,190,110,.35)';c.lineWidth=1.5;for(let i=0;i<3;i++){c.beginPath();c.ellipse(X,y,h*(.16+i*.07+.02*Math.sin(clock*2+i)),h*(.018+i*.01),0,0,TAU);c.stroke()}spots.push({k,x:X,y,h:h*.72})});
+ const tr=!sh.pick&&!sh.cure&&!sh.boo;if(p.k=='howrah')boats(s);if(tr)traffic(s,p,false);if(sh.g)sh.g(s,ft,T);fog(s,clock);if(tr)traffic(s,p,true);if(sh.rain)wet(clock);
+ if(sh.close){const i=im('c_'+sh.close);if(i){const z=Math.max(H*.98,W*.62)*(1+u*.14),on=still||rnd(Math.floor(clock*11))>.16;c.fillStyle='rgba(0,0,0,.5)';c.fillRect(0,0,W,H);c.globalAlpha=on?1:.25;c.drawImage(i,(W-z)/2+Math.sin(clock)*6,H-z*.97,z,z);c.globalAlpha=1}}
+ if(sh.cure){const z=.6,x=zx(.5,z),y=zy(s,z),h=zh(z),A=ATLAS.tarun,mx=x+(A.hx-.5)*h*A.cw/A.ch,my=y-h*(1-A.hy);const e=ease((ft-1.1)/1.6);spr('tarun',4,x,y,h,{a:1-e});if(e>0)spr('tarun',0,x,y,h*.96,{human:1,a:e});if(ft<1){const q=ease(ft/1);ball(lerp(W*.5,mx,q),lerp(H*.98,my,q)-Math.sin(q*3.1)*H*.13,lerp(44,9,q))}else if(ft<2.8)glow(mx,my,h*.5*(ft-.9),1-(ft-1)/1.8);if(ft>=1&&ft-d<1){play('splat',.9);play('gulp',.8,{d:.25});play('cure',.8,{d:.7})}}
+ if(sh.bolt&&!still&&rnd(Math.floor(clock*2.3))>.9&&bolt<=0){bolt=1;play('thunder',.8)}
+ dark(sh.dark??.26,.42,1);if(sh.boo)lunge(u*1.15);flash();lens();
+ const fa=sh.pick?Math.max(0,1-ft/.5):Math.max(0,1-ft/.7,(ft-T+.5)/.5);if(fa>0&&!sh.boo){c.fillStyle=`rgba(0,0,0,${clamp(fa,0,1)})`;c.fillRect(0,0,W,H)}
+ if(!sh.pick&&ft>=T)go(sh.n)}
+function glow(x,y,r,a){if(r<=0||a<=0)return;c.save();c.globalCompositeOperation='lighter';const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,225,150,${clamp(a,0,1)*.85})`);q.addColorStop(1,'rgba(255,180,70,0)');c.fillStyle=q;c.fillRect(x-r,y-r,r*2,r*2);c.restore()}
+
+/* game */
+const YES=['দারুণ!','একদম মুখে!','খাও খাও!','ওস্তাদ!','জমে গেছে!'];
+function startGame(l){LV=l;const p=PL[l];needP(p.k);ZK.forEach(needZ);load('lunge','img/lunge.webp');mode='game';run=true;G={q:p.q,out:0,fed:0,score:0,combo:0,ct:0,life:3,am:8,fu:3,doi:1,w:'r',z:[],b:[],fx:[],dr:[],next:.5,bite:0,boss:0,end:'',t:0,sl:0};ui();say(p.bn,p.say);$('stage').scrollIntoView({block:'start'});cv.focus({preventScroll:true});hush();voiceOf('dadu',.8,-.5);play('ghoshal',.6,{d:.8,p:.6})}
+let sayT=0;function say(a,b='',t=1500){const e=$('say');e.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;e.append(s)}e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),t)}
+function spawn(k,x){G.z.push({k,x:x??(G.out<2?.3+Math.random()*.4:.06+Math.random()*.88),z:G.out<2?.06:0,hp:Z[k].hp,mx:Z[k].hp,t:Math.random()*9,hu:0,hit:0})}
+function posZ(s,z){const h=zh(z.z)*(z.k=='zamindar'?1.18:1),A=ATLAS[z.k],x=zx(z.x+Math.sin(z.t*.6)*.015,z.z),y=zy(s,z.z);return{x,y,h,w:h*A.cw/A.ch,mx:x+(A.hx-.5)*h*A.cw/A.ch,my:y-h*(1-A.hy)}}
+function tap(px,py){if(!run||G.end||G.bite>0)return;const s=scene(PL[LV]);if(!s)return;
+ for(const d of G.dr)if(Math.hypot(d.x-px,d.y-py)<44){d.got=1;G.fu=Math.min(9,G.fu+2);if(d.doi)G.doi=Math.min(3,G.doi+1);say(d.doi?'মিষ্টি দই!':'ফুচকা!','',700);play('pick',.9);ui();return}
+ if(G.w=='f'&&G.fu<1){G.w='r';ui()}if(G.w=='r'&&G.am<1){tone(95,.1,'square',.06);say('হাঁড়ি খালি!','Wait for a refill',600);return}
+ if(G.w=='r')G.am--;else G.fu--;let hitZ=null,head=0;const L=[...G.z].sort((a,b)=>b.z-a.z);
+ for(const z of L){if(z.hu)continue;const q=posZ(s,z),pad=Math.max(12,q.w*.04);if(Math.hypot(px-q.mx,py-q.my)<Math.max(20,q.h*.085)){hitZ=z;head=1;break}if(px>q.x-q.w*.27-pad&&px<q.x+q.w*.27+pad&&py>q.y-q.h-pad&&py<q.y){hitZ=z;break}}
+ G.b.push({x:px,y:py,t:0,T:.26,z:hitZ,head,k:G.w});play('throw',.7,{p:px/W*1.4-.7,r:.9+Math.random()*.25});ui()}
+function hurt(z,n,head,s){if(z.hu||z.gone)return;const q=posZ(s,z);z.hp-=n;z.hit=.3;z.z=Math.max(0,z.z-(z.k=='zamindar'?.012:.04));for(let i=0;i<7;i++)G.fx.push({x:head?q.mx:q.x,y:head?q.my:q.y-q.h*.6,vx:(Math.random()-.5)*190,vy:-Math.random()*170,a:.6,r:1.5+Math.random()*3});play(G.w=='f'?'crunch':'splat',.9,{p:q.x/W*1.4-.7,r:.9+Math.random()*.25});
+ if(z.hp<=0){z.hu=.001;G.combo++;G.ct=2.6;G.fed++;G.score+=10*Math.min(5,G.combo)*(head?2:1);play('gulp',.8,{p:q.x/W*1.4-.7,d:.1});play('cure',.4,{d:.35,r:Math.min(1.5,1+G.combo*.05)});G.fx.push({x:q.x,y:q.y-q.h*.55,a:1,g:q.h*.7});if(G.combo>1&&G.combo%3==0)say(YES[Math.floor(Math.random()*YES.length)],G.combo+' in a row',800);if(Math.random()<.2&&z.k!='zamindar')G.dr.push({x:clamp(q.x,40,W-40),y:clamp(q.y-q.h*.4,80,H*.72),t:5,doi:Math.random()<.22});if(z.k=='zamindar')G.boss=2}else if(Math.random()<.5)voiceOf(z.k,.7,q.x/W*1.4-.7);ui()}
+function doi(){if(mode!='game'||!run||G.end||G.doi<1||!G.z.some(z=>!z.hu))return;G.doi--;const s=scene(PL[LV]);bolt=1;G.z.forEach(z=>hurt(z,z.k=='zamindar'?6:9,0,s));say('মিষ্টি দই!','Everybody eats');play('thunder',.6);play('win',.5,{d:.3});ui()}
+function finish(w){G.end=w?1:'lost';const st=w?G.life:0,k=PL[LV].k,was=best[k]||0;if(st>was){best[k]=st;try{localStorage.setItem('zoomiee-stars',JSON.stringify(best))}catch{}cards()}
+ const e=$('end'),nx=LV+1<8;e.replaceChildren();const add=(t,x,f)=>{const n=document.createElement(t);n.textContent=x;if(f)n.onclick=f;e.append(n);return n};add('h2',w?'সবাই মানুষ!':'ওরা তোমাকে খেয়ে ফেলল');add('p',w?`${PL[LV].en} is safe. Lives left: ${G.life} of 3.`:'They got you. Aim for the mouth.');add('p',`স্কোর ${bn(G.score)} · Score ${G.score} · Fed ${G.fed}`);const r=document.createElement('div');r.className='row';e.append(r);if(w&&nx){const b=add('button',PL[LV+1].bn+' →',()=>startGame(LV+1));b.className='go';r.append(b)}r.append(add('button','আবার খেলো · Again',()=>startGame(LV)));ui();w?play('win',1):play('zamindar',1)}
+function step(d,s){const p=PL[LV];G.t+=d;if(G.end)return;G.am=Math.min(8,G.am+d*2.1);G.ct-=d;if(G.ct<0)G.combo=0;if(G.bite>0){G.bite-=d;if(G.bite<=0&&G.life<=0)finish(0);return}
+ const live=G.z.filter(z=>!z.hu).length;G.next-=d;if(G.next<=0&&G.out<G.q&&live<4+LV){const pool=LV<1?['tarun','didi']:LV<3?['tarun','didi','bablu','ghoshal']:ZK.slice(0,5);spawn(pool[Math.floor(Math.random()*pool.length)]);G.out++;G.next=(2.1-LV*.14)*(.6+Math.random()*.7)}
+ if(p.boss&&!G.boss&&G.fed>=8){G.boss=1;spawn('zamindar',.5);say('জমিদার মশাই','Hit the mouth, 24 bites to go');bolt=1;play('thunder',1);play('zamindar',1.1,{d:.5})}
+ for(const z of G.z){z.hit-=d;if(z.hu){z.hu+=d;if(z.hu>2)z.gone=1;continue}z.t+=d;z.z+=Z[z.k].sp*(1+LV*.05)*d*(z.hit>0?.15:1);if(z.z>=1){z.gone=1;if(z.k=='zamindar'){z.gone=0;z.z=.35}else G.out=Math.max(0,G.out);G.life--;G.bite=.95;G.combo=0;play('scare',1);G.z.forEach(o=>o.z=Math.max(0,o.z-.28));ui();break}}
+ for(const b of G.b){b.t+=d;if(b.t>=b.T&&!b.gone){b.gone=1;if(b.z){const q=posZ(s,b.z);hurt(b.z,b.head?3:1,b.head,s);if(b.k=='f'){let n=0;for(const o of[...G.z].sort((u,v)=>Math.abs(u.x-b.z.x)-Math.abs(v.x-b.z.x)))if(o!=b.z&&!o.hu&&n<2&&Math.abs(posZ(s,o).x-q.x)<W*.34){hurt(o,3,0,s);n++}}}else G.fx.push({x:b.x,y:b.y,a:.5,g:26})}}
+ for(const f of G.fx){f.a-=d*(f.g?1.4:1.3);if(!f.g){f.x+=f.vx*d;f.y+=f.vy*d;f.vy+=520*d}}for(const q of G.dr)q.t-=d;
+ G.z=G.z.filter(z=>!z.gone);G.b=G.b.filter(b=>!b.gone);G.fx=G.fx.filter(f=>f.a>0);G.dr=G.dr.filter(q=>q.t>0&&!q.got);
+ if(G.out>=G.q&&!G.z.length&&(!p.boss||G.boss==2))finish(1);if(Math.random()<d*.55){const z=G.z[Math.floor(Math.random()*G.z.length)];if(z&&!z.hu)voiceOf(z.k,.25+z.z*.75,(z.x-.5)*1.5)}}
+const sign=(t,u,x,y,z)=>{c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle='rgba(0,0,0,.85)';c.fillStyle='#fff';for(const[q,f,o]of[[t,`700 ${z}px "Hind Siliguri","Noto Sans Bengali",sans-serif`,0],[u,`600 ${z*.68}px "Hind Siliguri",sans-serif`,z*1.05]]){c.font=f;c.lineWidth=5;c.strokeText(q,x,y+o);c.fillText(q,x,y+o)}};
+function drawGame(d){const p=PL[LV],s=scene(p),need=['tarun','didi',...(LV>0?['bablu','ghoshal']:[]),...(LV>2?['dadu']:[]),...(p.boss?['zamindar']:[])],got=need.filter(k=>im('w_'+k)).length+(s?1:0);if(got<need.length+1){c.fillStyle='#0c0708';c.fillRect(0,0,W,H);sign('জম্বিরা আসছে...',`Loading the zombies, ${got} of ${need.length+1}`,W/2,H*.45,30);return}if(run)step(d,s);c.save();if(G.bite>0&&!still)c.translate(Math.sin(clock*70)*9,Math.cos(clock*57)*6);drawBg(s,still?1:1.07+.05*Math.sin(clock*.13));if(p.k=='howrah')boats(s);traffic(s,p,false);let fogged=0;
+ for(const z of[...G.z].sort((a,b)=>a.z-b.z)){if(!fogged&&z.z>.3){fog(s,clock);fogged=1}const q=posZ(s,z),o={a:clamp(z.z*16,0,1),rot:z.hit>0?Math.sin(z.hit*26)*.09:0};
+  if(z.hu){const e=ease(z.hu/.5),out=clamp((z.hu-1.1)/.9,0,1);if(e<1)spr(z.k,z.t*Z[z.k].sp*75,q.x,q.y,q.h,{a:1-e});spr(z.k,0,q.x,q.y-out*14,q.h*.96,{human:1,a:e*(1-out)})}
+  else{if(p.k=='howrah'&&z.z<.12){c.save();c.beginPath();c.rect(0,0,W,q.y);c.clip();spr(z.k,z.t*Z[z.k].sp*75,q.x,q.y+q.h*(1-z.z/.12)*.9,q.h,{noground:1});c.restore()}else spr(z.k,z.t*Z[z.k].sp*75,q.x,q.y,q.h,o);if(z.hp<z.mx){const w=Math.max(34,q.h*.22);c.fillStyle='rgba(0,0,0,.7)';c.fillRect(q.x-w/2,q.y-q.h-11,w,6);c.fillStyle='#ffb648';c.fillRect(q.x-w/2+1,q.y-q.h-10,(w-2)*z.hp/z.mx,4)}}}
+ if(!fogged)fog(s,clock);if(p.rain)wet(clock);dark(.36,.46);
+ for(const b of G.b){const q=clamp(b.t/b.T,0,1);let x=b.x,y=b.y;if(b.z&&!b.z.gone){const o=posZ(s,b.z);x=b.head?o.mx:lerp(b.x,o.x,.3);y=b.head?o.my:b.y}ball(lerp(W*.5,x,q),lerp(H*.97,y,q)-Math.sin(q*Math.PI)*H*.07,lerp(40,9,q),b.k)}
+ for(const f of G.fx)if(f.g)glow(f.x,f.y,f.g*(1.5-f.a*.6),f.a);else{c.fillStyle=`rgba(255,250,235,${clamp(f.a*2,0,1)})`;c.beginPath();c.arc(f.x,f.y,f.r,0,TAU);c.fill()}
+ for(const q of G.dr){const y=q.y+Math.sin(clock*4)*5;glow(q.x,y,46,.8);if(q.doi){c.fillStyle='#8c4a24';c.beginPath();c.ellipse(q.x,y+4,19,16,0,0,TAU);c.fill();c.fillStyle='#f6dcb4';c.beginPath();c.ellipse(q.x,y-7,17,6,0,0,TAU);c.fill()}else for(const o of[[-11,5],[11,5],[0,-6]])ball(q.x+o[0],y+o[1],11,'f')}
+ for(const z of G.z)if(z.z>.72&&!z.hu){c.fillStyle=`rgba(150,0,0,${(z.z-.72)*.8*(still?1:.7+.3*Math.sin(clock*9))})`;c.fillRect(0,0,W,H);break}
+ for(let i=0;i<Math.floor(G.am)&&!G.end;i++)ball(W/2+(i-3.5)*19,H-88-(i%2)*3,9);
+ if(G.bite>0){lunge(1.05-G.bite/.95);c.fillStyle=`rgba(130,0,0,${.35*(G.bite/.95)})`;c.fillRect(0,0,W,H)}flash();lens();if(!G.fed&&!G.end&&G.bite<=0){const z=G.z.filter(z=>!z.hu).sort((a,b)=>b.z-a.z)[0];if(z&&z.z>.5);else if(z&&z.z>.03){const q=posZ(s,z),y=Math.max(H*.2,q.y-q.h-(still?0:Math.abs(Math.sin(clock*4))*9));c.fillStyle='#ffb648';c.strokeStyle='rgba(0,0,0,.8)';c.lineWidth=3;c.beginPath();c.moveTo(q.x,y-6);c.lineTo(q.x-15,y-27);c.lineTo(q.x+15,y-27);c.closePath();c.stroke();c.fill();sign('জম্বি! ট্যাপ করো','Zombie! Tap it',clamp(q.x,110,W-110),y-66,24)}else if(G.t>.2)sign('ওরা আসছে...','They are coming',W/2,H*.4,26)}c.restore();hud()}
+let hk='';function hud(){const k=[G.fed,G.life,G.score,G.fu,G.doi,G.w,G.combo].join();if(k==hk)return;hk=k;$('hs').innerHTML=`<span>প্রাণ <b>${bn(Math.max(0,G.life))}</b></span><span>স্কোর <b>${bn(G.score)}</b></span><span>খাওয়ানো <b>${bn(G.fed)}</b></span>${G.combo>1?`<span>কম্বো <b>×${bn(G.combo)}</b></span>`:''}`;
+ const w=$('wp').children;if(w.length){w[0].setAttribute('aria-pressed',G.w=='r');w[1].setAttribute('aria-pressed',G.w=='f');w[1].lastChild.textContent='Fuchka '+G.fu;w[2].lastChild.textContent='Doi '+G.doi;w[2].disabled=!G.doi}}
+[['রসগোল্লা','Rosogolla',()=>G.w='r'],['ফুচকা','Fuchka',()=>{if(G.fu)G.w='f'}],['মিষ্টি দই','Doi',doi]].forEach(([a,b,f])=>{const x=document.createElement('button'),m=document.createElement('small');x.textContent=a;m.textContent=b;x.append(m);x.onclick=()=>{f();hk=''};$('wp').append(x)});
+
+/* sound: files in snd/, plus Bengali narration in the device's own voice when it has one */
+const SN=['tarun','bablu','ghoshal','didi','dadu','zamindar','scare','throw','splat','crunch','gulp','cure','pick','tram','horn','thunder','win','city','river','rain'],LP={city:16,river:16,rain:16},BF={},LO={};
+let ac=null,mast=null,on=true,mus=true;try{on=localStorage.getItem('zoomiee-snd')!='0';mus=localStorage.getItem('zoomiee-mus')!='0'}catch{}
+function wake(){try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new(window.AudioContext||webkitAudioContext)();mast=ac.createGain();mast.gain.value=on?1:0;const k=ac.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=5;mast.connect(k).connect(ac.destination);
+  SN.forEach(n=>fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,x)=>ac.decodeAudioData(b,y,x))).then(b=>{BF[n]=b}).catch(()=>{}))}if(ac.state!='running')ac.resume().catch(()=>{});deck()}catch{}}
+function play(n,v=1,o={}){if(!ac||!on)return;if(!BF[n]){if(!o.late){o.late=1;setTimeout(()=>play(n,v,o),500)}return}const a=ac.createBufferSource(),g=ac.createGain();a.buffer=BF[n];a.playbackRate.value=o.r||1;g.gain.value=v;a.connect(g);if(o.p!=null&&ac.createStereoPanner){const q=ac.createStereoPanner();q.pan.value=clamp(o.p,-1,1);g.connect(q).connect(mast)}else g.connect(mast);a.start(ac.currentTime+(o.d||0))}
+function bedTo(n,v){let l=LO[n];if(!l){if(!v||!ac||!BF[n])return;const a=ac.createBufferSource(),g=ac.createGain();a.buffer=BF[n];a.loop=true;a.loopStart=.1;a.loopEnd=.1+LP[n];g.gain.value=0;a.connect(g).connect(mast);a.start(0,.1);l=LO[n]={g,v:0}}if(Math.abs(l.v-v)>.004){l.v=v;l.g.gain.setTargetAtTime(v,ac.currentTime,.5)}}
+const voiceOf=(k,v=1,p=0)=>play(k,v,{p,r:.92+Math.random()*.16}),chime=()=>play('cure',.6);
+function tone(f,t,ty='sine',v=.1,to){if(!ac||!on)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0005,n+t);o.connect(g).connect(mast);o.start(n);o.stop(n+t)}
+const TTS=window.speechSynthesis;let nar=false,hold=0;const bnV=()=>{try{return TTS?.getVoices().find(v=>/^bn/i.test(v.lang))}catch{}};bnV();
+function speak(t){hush();const v=bnV();if(!v||!on||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.86;u.pitch=.6;u.onstart=()=>nar=true;u.onend=u.onerror=()=>nar=false;TTS.speak(u)}catch{}}
+function hush(){nar=false;hold=0;try{TTS?.cancel()}catch{}}
+const CUE={open:()=>play('thunder',.8),rise:()=>{voiceOf('tarun',.8,-.5);play('dadu',.7,{d:2.6,p:-.7});play('bablu',.7,{d:4.6,p:.6})},face:()=>{voiceOf('didi',1);play('didi',.8,{d:2.4,r:.8})},way:()=>voiceOf('bablu',.6,.5),shyam:()=>{play('horn',.55,{p:.6});play('dadu',.8,{d:1.2,p:-.7});play('ghoshal',.8,{d:3,p:.7});play('tarun',.8,{d:5,p:-.3})},college:()=>{play('tram',.8,{p:-.4});play('bablu',1,{d:2.2});play('didi',.6,{d:5,p:.6})},park7:()=>{play('horn',.8,{p:-.6});play('horn',.5,{d:1.3,r:.8,p:.7});play('ghoshal',1,{d:2});play('dadu',.7,{d:4.6,p:-.7})},garia:()=>{play('tram',.6,{p:.5});play('didi',1,{d:1.8});play('dadu',.7,{d:4.4,p:-.5})},market:()=>play('tarun',.9,{d:2.5}),what:()=>voiceOf('tarun',1.1),run:()=>play('scare',1),what2:()=>voiceOf('tarun',1.1),throw:()=>play('throw',1),street:()=>play('win',.7),last:()=>{play('thunder',1);play('zamindar',1.1,{d:1.6})},fin:()=>voiceOf('zamindar',.9)};
+/* songs */
+const TR=[
+ {k:'malkauns',bn:'মাঝরাতের মালকোষ',en:'Midnight Malkauns',by:'সেতার, তানপুরা, তবলা',d:'রাগ মালকোষ, তিনতাল। গভীর রাতের রাগ।',e:'Raga Malkauns on sitar, a raga for the dead of night. Slow alap, then teental with tabla.'},
+ {k:'baul',bn:'রসগোল্লার গান',en:'The Rosogolla Song',by:'হারমোনিয়াম, দোতারা, বাঁশি, খোল, করতাল',d:'বাউল সুরে জম্বিদের গান। সঙ্গে গাও!',e:'An original baul-style tune. The words light up so you can sing along.',t:[16.27,8.14,[1,2,3,4,0,6,7,8,9,0,11,12,13,14]],l:['ও মন, মাঝরাতে কে হাঁটে পথে, খিদের জ্বালায় ঘুম নাই,','রসগোল্লার হাঁড়ি খোলো, তারে একটা দিয়ে যাই।','হাওড়া পুলে চাঁদের আলো, ট্রামের ঘণ্টা বাজে দূরে,','মরা মানুষ নাচে দেখো একতারাটির সুরে।']},
+ {k:'purano',bn:'পুরানো সেই দিনের কথা',en:'Purano Sei Diner Kotha',by:'হারমোনিয়াম, বাঁশি, বেহালা, তবলা',d:'কথা রবীন্দ্রনাথ ঠাকুর, ১৮৮৫। নতুন বছরের সুর।',e:'Rabindranath Tagore\'s song of old friends, set to Auld Lang Syne. Instrumental, with the words to sing.',l:['পুরানো সেই দিনের কথা ভুলবি কি রে হায়।','ও সেই চোখের দেখা, প্রাণের কথা, সে কি ভোলা যায়।','আয় আর-একটিবার আয় রে সখা, প্রাণের মাঝে আয়।','মোরা সুখের দুখের কথা কব, প্রাণ জুড়াবে তায়।']},
+ {k:'bhatiyali',bn:'গঙ্গার ভাটিয়ালি',en:'Hooghly Bhatiyali',by:'বাঁশি, দোতারা, তানপুরা',d:'মাঝির সুর, নদীর ধারে একা বাঁশি।',e:'A boatman\'s tune: one bansuri over dotara, with no hurry at all.'},
+ {k:'darbari',bn:'জমিদারের দরবারি',en:'The Zamindar\'s Darbari',by:'বেহালা, সেতার, তানপুরা, তবলা',d:'রাগ দরবারি কানাড়া। জমিদার মশাই এলে এটাই বাজে।',e:'Raga Darbari Kanada, slow and heavy. It plays when the Zamindar appears in the film.'},
+ {k:'jhala',bn:'ঝালার দৌড়',en:'Jhala Chase',by:'দ্রুত সেতার, তবলা',d:'রাগ কিরওয়ানি, দ্রুত তিনতাল। পালাও!',e:'Fast sitar jhala and tabla in Raga Kirwani, for running away.'},
+ {k:'dhak',bn:'ঢাকের লড়াই',en:'Dhak Battle',by:'ঢাক, কাঁসর, সানাই',d:'পাড়ার ঢাক আর সানাই।',e:'Dhak-style drums, kansor bells and shehnai.'}],GT=['jhala','dhak','baul','jhala','dhak','jhala','baul','jhala'];
+let A=null,gm=null,an=null,ab=null,cur='',man='',stop=false,swap=0,lev=0;let vol=.8;try{vol=+(localStorage.getItem('zoomiee-vol')??.8)}catch{}
+function deck(){if(A||!ac)return;A=new Audio();A.preload='auto';A.onended=()=>{if(man)pick(TR[(TR.findIndex(t=>t.k==man)+1)%TR.length].k)};gm=ac.createGain();gm.gain.value=0;an=ac.createAnalyser();an.fftSize=512;ab=new Uint8Array(256);ac.createMediaElementSource(A).connect(gm);A.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';A.play().catch(()=>{});gm.connect(an);gm.connect(mast);cur=want();if(cur)load1(cur)}
+const want=()=>man||(mode=='title'?'malkauns':mode=='film'?({street:'purano',last:'darbari',fin:'darbari',rise:'bhatiyali',open:'bhatiyali',college:'baul',garia:'baul'}[shk]||'malkauns'):G.end?'malkauns':LV==7&&!G.boss?'darbari':GT[LV]);
+const UR={};/* whole file as a blob, so the seek bar always works */
+function load1(k){A.loop=!man;const go=()=>{if(k!=cur)return;if(A.dataset.k!=k){A.dataset.k=k;A.src=UR[k]}A.currentTime=0;if(!stop)A.play().catch(()=>{})};if(UR[k])return go();A.pause();fetch('snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{UR[k]=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));go()}).catch(()=>{UR[k]='snd/'+k+'.mp3';go()})}
+let mv=-1;const mg=(v,t=.35)=>{if(Math.abs(v-mv)>.004){mv=v;gm.gain.setTargetAtTime(v,ac.currentTime,t)}};
+function music(q,near){deck();if(!A)return;const w=want();if(w!=cur){cur=w;swap=performance.now()+450;mg(0,.12)}if(swap){if(performance.now()>swap){swap=0;load1(cur)}return}
+ const loud=man?(nar?.4:1):q*(nar?.5:1)*(mode=='game'?(near?.85:.62):.8);mg(mus&&on&&!document.hidden?vol*loud:0);if(!stop&&A.paused&&A.dataset.k==cur&&!document.hidden&&A.readyState>1&&mus&&!A.ended)A.play().catch(()=>{})}
+function pick(k){man=k;stop=false;mus=true;on=true;wake();sw();deck();if(!A)return;cur=k;swap=0;load1(k);show()}
+function show(){const t=TR.find(x=>x.k==(man||cur))||TR[0];$('now').innerHTML=`<h3>${t.bn}</h3><p>${t.d}</p><p>${t.en}. ${t.e}</p><p>${t.by}</p>`;$('words').innerHTML=(t.l||[]).map(x=>`<li>${x}</li>`).join('');$('words').hidden=!t.l;document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==man));$('bAuto').hidden=!man;shown=man||cur}
+let shown='',drg=false;const mm=x=>isFinite(x)?bn(Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')):'০:০০';
+const dz=$('dance'),dg=dz.getContext('2d'),cur6=ZK.map(()=>0),hum=ZK.map(()=>false);let beatT=0,lows=0,hop=0;
+function party(d){const w=dz.clientWidth,h=dz.clientHeight;dg.setTransform(DPR,0,0,DPR,0,0);dg.clearRect(0,0,w,h);const playing=A&&!A.paused&&mus&&on;if(playing&&an){an.getByteFrequencyData(ab);let l=0;for(let i=1;i<22;i++)l+=ab[i];l/=21*255;if(l>lows*1.06+.015&&clockR-beatT>.24){hop=1;beatT=clockR}lows=lerp(lows,l,d*4);lev=lerp(lev,l,d*12)}else lev=lerp(lev,0,d*3);hop=Math.max(0,hop-d*3.2);clockR+=d;
+ for(let i=0;i<48;i++){const v=playing?ab[2+i*2]/255:.02,bw=w/48;dg.fillStyle=`rgba(255,182,72,${.12+v*.4})`;dg.fillRect(i*bw+1,h-6-v*h*.55,bw-2,v*h*.55+6)}
+ ZK.forEach((k,i)=>{const im1=im('w_'+k),im2=im('h_'+k),a=ATLAS[k];cur6[i]=clamp(cur6[i]+(hum[i]?d:-d)*2.5,0,1);if(!im1)return;const hh=Math.min(h*.86,w*.44)*(i%2?.92:1),ww=hh*a.cw/a.ch,x=w*(i+.5)/6,j=still?0:hop*hh*.075*(i%2?1:.7),sw=still||!playing?0:Math.sin(clockR*4.4+i*1.3)*.10;dg.save();dg.fillStyle='rgba(0,0,0,.45)';dg.beginPath();dg.ellipse(x,h-8,ww*.34,6,0,0,TAU);dg.fill();dg.translate(x,h-8-j);dg.rotate(sw);if(i%2&&!still&&playing&&Math.sin(clockR*1.1+i)>0)dg.scale(-1,1);dg.scale(1+hop*.03,1-hop*.03);const f=playing&&!still?Math.floor((clockR*9+i*2)*(a.n||12)/12)%(a.n||12):i*2;dg.globalAlpha=1-cur6[i];dg.drawImage(im1,(f%a.cols)*a.cw,Math.floor(f/a.cols)*a.ch,a.cw,a.ch,-ww/2,-hh,ww,hh);if(im2&&cur6[i]>0){dg.globalAlpha=cur6[i];dg.drawImage(im2,-ww/2,-hh,ww,hh)}dg.restore()});
+ if(shown!=(man||cur)&&(man||cur))show();if(A&&A.duration&&A.dataset.k){if(!drg)$('seek').value=A.currentTime/A.duration*1000;$('tm').textContent=mm(A.currentTime)+' / '+mm(A.duration);const t=TR.find(x=>x.k==(man||cur));if(t?.t){const n=Math.floor(A.currentTime/8.1356),o={1:0,2:1,3:0,4:1,6:2,7:3,8:0,9:1,11:2,12:3,13:0,14:1}[n];[...$('words').children].forEach((e,i)=>e.classList.toggle('on',i===o&&playing))}}
+ $('bGo').textContent=playing&&(man||mode!='x')&&!stop?'থামাও · Pause':'বাজাও · Play'}
+let clockR=0;
+$('list').innerHTML=TR.map(t=>`<button data-k="${t.k}"><strong>${t.bn}</strong><small>${t.by}</small></button>`).join('');document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+const nxt=n=>pick(TR[(TR.findIndex(t=>t.k==(man||cur||'malkauns'))+n+TR.length)%TR.length].k);$('bPrev').onclick=()=>nxt(-1);$('bNext').onclick=()=>nxt(1);
+$('bGo').onclick=()=>{if(A&&!A.paused&&mus&&on){stop=true;A.pause()}else if(man&&A&&A.src){stop=false;mus=on=true;wake();sw();A.play().catch(()=>{})}else pick(cur||'malkauns')};
+$('bAuto').onclick=()=>{man='';stop=false;if(A)A.loop=true;show()};
+$('seek').oninput=e=>{drg=true;if(A&&A.duration)A.currentTime=e.target.value/1000*A.duration};$('seek').onchange=()=>drg=false;$('vol').value=vol*100;$('vol').oninput=e=>{vol=e.target.value/100;try{localStorage.setItem('zoomiee-vol',vol)}catch{}};
+dz.onclick=e=>{const i=clamp(Math.floor((e.clientX-dz.getBoundingClientRect().left)/dz.clientWidth*6),0,5);wake();hum[i]=!hum[i];hum[i]?chime():voiceOf(ZK[i],.9)};
+let hb=0,nx=6;function amb(){if(!ac||!mast)return;const g=mode=='game',f=mode=='film',p=g?PL[LV]:f?PL[sh.p]:PL[0],go=on&&(run||mode=='title')&&!document.hidden,q=go?(vis?1:.35)*(nar?.45:1):0,near=g&&!G.end&&G.z.some(z=>z.z>.6&&!z.hu);
+ music(q,near);bedTo('river',p.k=='howrah'?.5*q:0);bedTo('city',p.k=='howrah'?.12*q:.42*q);bedTo('rain',p.rain?.42*q:0);
+ if(!go||!g||G.end||!run)return;const b=Math.floor(clock*(near?2.1:1.05));if(b!=hb){hb=b;tone(96,.15,'triangle',near?.34:.16,55);setTimeout(()=>tone(84,.13,'triangle',near?.24:.1,50),150)}
+ nx-=1/60;if(nx<0){nx=9+Math.random()*9;play(['college','gariahat','shyambazar'].includes(p.k)&&Math.random()<.5?'tram':'horn',.35,{p:Math.random()*1.6-.8,r:.85+Math.random()*.3})}}
+
+/* controls */
+function ui(){const t=mode=='title',g=mode=='game';$('title').hidden=!t;$('film').hidden=mode!='film';$('hud').hidden=!g;$('end').hidden=!(g&&G.end);$('bHome').hidden=t;$('bPause').hidden=t||g&&!!G.end;$('bPause').textContent=run?'থামাও · Pause':'চালাও · Resume';$('stage').classList.toggle('play',g);hk=''}
+$('bFilm').onclick=()=>{wake();mode='film';run=true;go('open');ui();ZK.forEach(needZ);load('c_didi','img/c_didi.webp');load('lunge','img/lunge.webp')};
+$('bPlay').onclick=()=>{wake();startGame(0)};$('bHome').onclick=()=>{hush();mode='title';run=true;ui()};$('bPause').onclick=()=>{run=!run;if(!run)hush();ui()};const sw=()=>{$('bSnd').setAttribute('aria-pressed',on);$('bMus').setAttribute('aria-pressed',mus);if(mast)mast.gain.setTargetAtTime(on?1:0,ac.currentTime,.05);if(!on)hush();try{localStorage.setItem('zoomiee-snd',on?1:0);localStorage.setItem('zoomiee-mus',mus?1:0)}catch{}};
+$('bSnd').onclick=()=>{on=!on;wake();sw();if(on)play('pick',.8)};$('bMus').onclick=()=>{mus=!mus;if(mus)stop=false;wake();sw()};sw();for(const t of['pointerup','keydown','touchend'])addEventListener(t,wake);
+const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left),(e.clientY-r.top)]};
+cv.addEventListener('pointermove',e=>{const[x,y]=at(e);ptr={x:x/W,y:y/H}});
+cv.addEventListener('pointerdown',e=>{wake();const[x,y]=at(e);ptr={x:x/W,y:y/H};if(mode=='game'){torch={...ptr};tap(x,y)}else{const h=[...spots].reverse().find(o=>Math.abs(o.x-x)<o.h*.2&&y<o.y&&y>o.y-o.h);if(h){hit={k:h.k,a:1};voiceOf(h.k,1,x/W*1.4-.7)}else if(mode=='film'&&!sh.pick)ft=Math.max(ft,(sh.d||8)-.5)}});
+addEventListener('keydown',e=>{if(mode=='title')return;if(e.key=='p'||e.key=='P')$('bPause').click();if(mode!='game')return;if(e.key=='1')G.w='r';if(e.key=='2'&&G.fu)G.w='f';if(e.key=='3')doi();if(e.target==cv&&(e.code=='Space'||e.key=='Enter')){e.preventDefault();tap(torch.x*W,torch.y*H)}const m={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.05],ArrowDown:[0,.05]}[e.key];if(m){e.preventDefault();ptr={x:clamp(ptr.x+m[0],0,1),y:clamp(ptr.y+m[1],0,1)}}hk=''});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();if(A)A.pause();if(ac)ac.suspend().catch(()=>{});if(run&&mode!='title'){run=false;ui()}}else if(ac)ac.resume().catch(()=>{})});
+
+/* places, cast, credits */
+function cards(){$('map').innerHTML=PL.map((p,i)=>`<button data-i="${i}"><img src="img/t_${p.k}.webp" alt="" loading="lazy" style="object-position:${p.f*100}% 50%"><span><strong>${p.bn}</strong>${p.en} · ${p.z}${best[p.k]?`<br><i>${'★'.repeat(best[p.k])}${'☆'.repeat(3-best[p.k])}</i>`:''}</span></button>`).join('');document.querySelectorAll('#map button').forEach(b=>b.onclick=()=>{wake();startGame(+b.dataset.i)})}cards();
+$('cred').innerHTML=PL.map(p=>`<li><a href="https://commons.wikimedia.org/wiki/File:${p.s}">${p.en}</a> by ${p.a}, <a href="https://creativecommons.org/licenses/${p.u}">${p.l}</a></li>`).join('')+'<li><a href="https://commons.wikimedia.org/wiki/File:Yellow_taxi_of_Kolkata.jpg">Yellow taxi</a> by Shivendujha, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>';
+let who='didi',ang=0,av=.5,cure=0,cured=false,drag=null;const tc=$('turn'),tg=tc.getContext('2d');
+function pickZ(k){who=k;cured=false;cure=0;load('r_'+k,`img/r_${k}.webp`);needZ(k);$('who').innerHTML=`<h3>${Z[k].bn}</h3><p>${Z[k].a}</p><p>${Z[k].en}. ${Z[k].b}</p>`;document.querySelectorAll('#names button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));$('bFeed').textContent='রসগোল্লা খাওয়াও · Feed'}
+$('names').innerHTML=ZK.map(k=>`<button data-k="${k}">${Z[k].bn}</button>`).join('');document.querySelectorAll('#names button').forEach(b=>b.onclick=()=>{wake();pickZ(b.dataset.k);voiceOf(b.dataset.k,1)});
+$('bFeed').onclick=()=>{wake();cured=!cured;if(cured){play('throw',.6);play('splat',.8,{d:.2});play('gulp',.8,{d:.4});play('cure',.7,{d:.8})}else voiceOf(who,1);$('bFeed').textContent=cured?'আবার জম্বি বানাও · Undo':'রসগোল্লা খাওয়াও · Feed'};
+tc.onpointerdown=e=>{drag=e.clientX;tc.setPointerCapture(e.pointerId)};tc.onpointermove=e=>{if(drag!=null){const d=e.clientX-drag;drag=e.clientX;ang-=d*.016;av=-d*.9}};tc.onpointerup=tc.onpointercancel=()=>drag=null;
+function turn(d){const w=tc.clientWidth,h=tc.clientHeight,i=im('r_'+who),hu=im('h_'+who),A=ATLAS[who];cure=clamp(cure+(cured?d:-d)*1.6,0,1);if(cured)av=0,ang=lerp(ang,Math.round(ang/TAU)*TAU,d*6);else if(drag==null){av=lerp(av,still?0:.5,d*1.5);ang+=av*d}tg.setTransform(DPR,0,0,DPR,0,0);tg.clearRect(0,0,w,h);const q=tg.createRadialGradient(w/2,h*.93,0,w/2,h*.93,w*.42);q.addColorStop(0,'rgba(255,182,72,.5)');q.addColorStop(1,'rgba(255,182,72,0)');tg.save();tg.translate(0,h*.93*.8);tg.scale(1,.2);tg.fillStyle=q;tg.fillRect(0,0,w,h*2);tg.restore();if(!i)return;const H1=h*.93,w1=H1*A.rw/A.rh,f=((Math.round(ang/TAU*16)%16)+16)%16;tg.globalAlpha=1-cure;tg.drawImage(i,(f%8)*A.rw,Math.floor(f/8)*A.rh,A.rw,A.rh,(w-w1)/2,h*.01,w1,H1);if(hu&&cure>0){tg.globalAlpha=cure;const w2=H1*A.cw/A.ch;tg.drawImage(hu,(w-w2)/2,h*.02,w2,H1*.98)}tg.globalAlpha=1}
+let QPX=3.1e6,slow=0,fast=0;function fit(){W=cv.clientWidth;H=cv.clientHeight;DPR=Math.max(.8,Math.min(2,devicePixelRatio||1,Math.sqrt(QPX/(W*H||1))));cv.width=W*DPR;cv.height=H*DPR;S=null;tc.width=tc.clientWidth*DPR;tc.height=tc.clientHeight*DPR;dz.width=dz.clientWidth*DPR;dz.height=dz.clientHeight*DPR}
+const ro=new ResizeObserver(fit);ro.observe($('stage'));ro.observe(tc);ro.observe(dz);let vis=true,tv=false,dv=false;const io=new IntersectionObserver(es=>es.forEach(e=>e.target==tc?tv=e.isIntersecting:e.target==dz?dv=e.isIntersecting:vis=e.isIntersecting));io.observe(tc);io.observe(dz);io.observe($('stage'));
+let last=0,errs=0;function frame(n){requestAnimationFrame(frame);try{tick(n)}catch(e){if(errs++<5)console.error('Zoomiee',e);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over'}}
+function tick(n){const d=Math.min(.05,(n-last)/1000||0);const raw=n-last;last=n;if(vis&&raw<400){slow=raw>30?slow+1:Math.max(0,slow-.6);if(slow>45&&QPX>5e5){QPX*=.66;slow=0;fit()}}if(run)clock+=still&&mode=='title'?0:d;bolt=Math.max(0,bolt-d*2.2);hit.a=Math.max(0,hit.a-d*2);pan=lerp(pan,(ptr.x-.5)*2,d*3);torch.x=lerp(torch.x,ptr.x,d*12);torch.y=lerp(torch.y,ptr.y,d*12);c.setTransform(DPR,0,0,DPR,0,0);
+ if(vis){if(mode=='film'){if(run){ft+=d;const T=(sh.d||8)-.55;if(nar&&hold<6&&ft>T&&!sh.pick){ft=T;hold+=d}}drawFilm(d)}else if(mode=='game')drawGame(d);else{const s=scene(PL[0],.5);if(s){drawBg(s,1.06+.05*Math.sin(clock*.11));boats(s);spots=[];const L=W<H?[['dadu',.1,.34],['tarun',.9,.36],['bablu',.3,.5],['didi',.66,.62]]:[['dadu',.12,.34],['bablu',.34,.3],['ghoshal',.9,.38],['tarun',.56,.44],['didi',.76,.66]];grp(L.map(([k,x,z])=>[k,x,z,z]))(s,clock,9);fog(s,clock);dark(.2,.45);lens()}}}amb();
+ if(tv)turn(d);if(dv)party(d)}
+const start=st=>{initGL();load('taxi','img/taxi.webp');fit();needP('howrah');ZK.forEach(needZ);pickZ('didi');show();if(st?.mode=='game'&&st.G){LV=st.LV;G=st.G;mode='game';run=false;needP(PL[LV].k);ZK.forEach(needZ);load('lunge','img/lunge.webp');G.b=[];if(G.end)finish(G.end==1)}ui();requestAnimationFrame(frame)};
+start();
+}
+</script></body></html>
