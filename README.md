@@ -35,10 +35,51 @@ Cropped, regraded, sharpened and animated, with zombies and effects added. The m
 
 ### Music
 
-- Purano Sei Diner Kotha: Rabindranath Tagore, 1885. The other pieces and the rosogolla lyrics are original.
-- Sitar, bansuri, shehnai, harmonium, violin, cello and choir samples: Musyng Kite soundfont via [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The seven music tracks are shared under CC BY-SA 3.0.
-- Tabla samples: [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi), CC0.
-- Dotara, drum and bell samples: [VCSL](https://github.com/sgossner/VCSL), CC0.
+Real performances, streamed from Wikimedia Commons, so the music needs an internet connection.
+
+- [Raga Kaushi Kanra](https://commons.wikimedia.org/wiki/File:RanjitMakkuniRagaKaushiKanra.ogg) by Ranjit Makkuni (sitar) with Akram Khan (tabla), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [Sitar and tabla at Freedom Jam, 2015](https://commons.wikimedia.org/wiki/File:Sitar_and_Tabla_rendition_-_Freedom_Jam,_August_2015.oga) by Ashok Ayengar (sitar), tabla player not named, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Two parts are used.
+- [Dhak](https://commons.wikimedia.org/wiki/File:Rhythm_of_Dhak_a_huge_membranophone_instrument_from_Bengal_and_Assam,_used_in_Hindu_religious_festivals,_especially_Durga_Puja.mp3) recorded by Sumita Roy Dutta, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [Jangala Kakhano Posh Manena](https://commons.wikimedia.org/wiki/File:Jangala_Kakhano_Posh_Meneng.ogg) sung by Gauhar Jaan, 1904, public domain
+- [Bhairobi](https://commons.wikimedia.org/wiki/File:Bhairobi_%28song%29.ogg) sung by Aghore Nath Chakrabarty, 1905, public domain
+- [Bass bansuri](https://commons.wikimedia.org/wiki/File:Bansuri_sample_E_bass.ogg), player not named, public domain
+
+### Sounds
+
+Real recordings, cut, layered and pitched. All CC0.
+
+- Zombie voices: [Under7dude](https://freesound.org/people/Under7dude/sounds/163445/) and [haratman](https://freesound.org/people/haratman/sounds/393749/) from Freesound, and [rubberduck](https://opengameart.org/content/80-cc0-creature-sfx) from OpenGameArt, by way of [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre)
+- Drum and bells: [VCSL](https://github.com/sgossner/VCSL)
+
+The rest are from Freesound, by way of [ESC-50](https://github.com/karolpiczak/ESC-50):
+
+- [120213_01 car horn (3).wav](http://www.freesound.org/people/toiletrolltube/sounds/175846/) by toiletrolltube, CC0
+- [120218_01 car horn (2).wav](http://www.freesound.org/people/toiletrolltube/sounds/175855/) by toiletrolltube, CC0
+- [140619_Bike_06_R.wav](http://www.freesound.org/people/blaukreuz/sounds/243726/) by blaukreuz, CC0
+- [20120202 Bangkok Thunderstorm](http://www.freesound.org/people/kijjaz/sounds/144891/) by kijjaz, CC0
+- [Breath Human Sci.wav](http://www.freesound.org/people/cidchili/sounds/54961/) by cidchili, CC0
+- [Clapping, Small audience, far away.wav](http://www.freesound.org/people/issalcake/sounds/115921/) by issalcake, CC0
+- [Crickets Orchestra.flac](http://www.freesound.org/people/Znalac/sounds/163697/) by Znalac, CC0
+- [Diesel-drive.wav](http://www.freesound.org/people/fastson/sounds/243783/) by fastson, CC0
+- [Dock,Wood,Creak,Water,Laping.wav](http://www.freesound.org/people/Filipe%20Chagas/sounds/91912/) by Filipe Chagas, CC0
+- [Dog barking at night (nice reflection).wav](http://www.freesound.org/people/rickyjezz/sounds/122104/) by rickyjezz, CC0
+- [Eating Oatmeal](http://www.freesound.org/people/qubodup/sounds/169907/) by qubodup, CC0
+- [Frightened Breathing.aiff](http://www.freesound.org/people/nickrave/sounds/112557/) by nickrave, CC0
+- [Heavy rain.wav](http://www.freesound.org/people/reelworldstudio/sounds/161127/) by reelworldstudio, CC0
+- [Male sick cough](http://www.freesound.org/people/tgfcoder/sounds/146873/) by tgfcoder, CC0
+- [Man Coughing.wav](http://www.freesound.org/people/jyoung20/sounds/125418/) by jyoung20, CC0
+- [Sip of coffee, swallow then "ah"](http://www.freesound.org/people/odditonic/sounds/194808/) by odditonic, CC0
+- [Snoring](http://www.freesound.org/people/Erik%20Pritzens/sounds/151557/) by Erik Pritzens, CC0
+- [Train moving slowly (recorded between two cars)](http://www.freesound.org/people/avakas/sounds/197121/) by avakas, CC0
+- [Water splash 2.wav](http://www.freesound.org/people/Adam_N/sounds/164593/) by Adam_N, CC0
+- [cheering and clapping crowd 2](http://www.freesound.org/people/AlaskaRobotics/sounds/221567/) by AlaskaRobotics, CC0
+- [descendo_reboucas_dia_sol_130606_01.WAV](http://www.freesound.org/people/sonoplastico/sounds/191015/) by sonoplastico, CC0
+- [evil-laugh.wav](http://www.freesound.org/people/dlovere/sounds/167571/) by dlovere, CC0
+- [gulps.wav](http://www.freesound.org/people/SGAK/sounds/87565/) by SGAK, CC0
+- [honk2.mp3](http://www.freesound.org/people/genel/sounds/178402/) by genel, CC0
+- [medium heavey rain.wav](http://www.freesound.org/people/Walter_Odington/sounds/26222/) by Walter_Odington, CC0
+- [rain.aif](http://www.freesound.org/people/palem/sounds/29561/) by palem, CC0
+- [snoring 04.01.11.wav](http://www.freesound.org/people/toiletrolltube/sounds/183882/) by toiletrolltube, CC0
 
 ### Zombies
 
