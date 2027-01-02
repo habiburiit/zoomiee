@@ -83,6 +83,7 @@ The rest are from Freesound, by way of [ESC-50](https://github.com/karolpiczak/E
 
 For the 3D level, the rifle, explosion and suspense sounds also use:
 
+- [Wet Footsteps in Small Shower Cabin.wav](http://www.freesound.org/people/RutgerMuller/sounds/51147/) by RutgerMuller, CC0
 - [winter wind 01a.aiff](http://www.freesound.org/people/klangfabrik/sounds/117504/) by klangfabrik, CC0
 - [Breathing_scared.wav](http://www.freesound.org/people/Adam_N/sounds/166125/) by Adam_N, CC0
 - [kast_extreem_kraken.mp3](http://www.freesound.org/people/stijnjobse/sounds/103401/) by stijnjobse, CC0
@@ -96,7 +97,7 @@ For the 3D level, the rifle, explosion and suspense sounds also use:
 
 ### 3D level
 
-`3d.html` is a separate game on Howrah Bridge that runs in real time with [three.js](https://github.com/mrdoob/three.js) (MIT). The bridge is generated from code. The taxi, lamps, clay pot, its broken pieces and the baked light were made in Blender. Add `?q=0`, `?q=1` or `?q=2` to the address to choose low, medium or high graphics.
+`3d.html` is a separate game on Howrah Bridge that runs in real time with [three.js](https://github.com/mrdoob/three.js) (MIT). The bridge is generated from code. The taxi, lamps, clay pot, its broken pieces and the baked light were made in Blender. You walk across the bridge, solve riddles at three gates and finish four challenges. `3d-classic.html` is the earlier version, where you stand still. Add `?q=0`, `?q=1` or `?q=2` to the address to choose low, medium or high graphics.
 
 ### Zombies
 
