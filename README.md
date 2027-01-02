@@ -81,6 +81,10 @@ The rest are from Freesound, by way of [ESC-50](https://github.com/karolpiczak/E
 - [rain.aif](http://www.freesound.org/people/palem/sounds/29561/) by palem, CC0
 - [snoring 04.01.11.wav](http://www.freesound.org/people/toiletrolltube/sounds/183882/) by toiletrolltube, CC0
 
+### 3D level
+
+`3d.html` is a separate game on Howrah Bridge that runs in real time with [three.js](https://github.com/mrdoob/three.js) (MIT). The bridge is generated from code. The taxi, lamps, clay pot, its broken pieces and the baked light were made in Blender. Add `?q=0`, `?q=1` or `?q=2` to the address to choose low, medium or high graphics.
+
 ### Zombies
 
 3D renders built on the [MakeHuman](https://github.com/makehumancommunity/makehuman) base model, CC0.
