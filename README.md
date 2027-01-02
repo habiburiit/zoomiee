@@ -81,6 +81,19 @@ The rest are from Freesound, by way of [ESC-50](https://github.com/karolpiczak/E
 - [rain.aif](http://www.freesound.org/people/palem/sounds/29561/) by palem, CC0
 - [snoring 04.01.11.wav](http://www.freesound.org/people/toiletrolltube/sounds/183882/) by toiletrolltube, CC0
 
+For the 3D level, the rifle, explosion and suspense sounds also use:
+
+- [winter wind 01a.aiff](http://www.freesound.org/people/klangfabrik/sounds/117504/) by klangfabrik, CC0
+- [Breathing_scared.wav](http://www.freesound.org/people/Adam_N/sounds/166125/) by Adam_N, CC0
+- [kast_extreem_kraken.mp3](http://www.freesound.org/people/stijnjobse/sounds/103401/) by stijnjobse, CC0
+- [open_can2.wav](http://www.freesound.org/people/fuzzpapi/sounds/147342/) by fuzzpapi, CC0
+- [open_can.wav](http://www.freesound.org/people/fuzzpapi/sounds/147343/) by fuzzpapi, CC0
+- [Beer Can Opened.wav](http://www.freesound.org/people/cloudyeyetavern/sounds/148932/) by cloudyeyetavern, CC0
+- [Opening Soda Can](http://www.freesound.org/people/MrAuralization/sounds/179836/) by MrAuralization, CC0
+- [Window breaking.MP3](http://www.freesound.org/people/m1a2t3z4/sounds/112213/) by m1a2t3z4, CC0
+- [Fireworks - explode and fizz.wav](http://www.freesound.org/people/soundmary/sounds/117615/) by soundmary, CC0
+- [fireworks exploding 1.wav](http://www.freesound.org/people/soundmary/sounds/117616/) by soundmary, CC0
+
 ### 3D level
 
 `3d.html` is a separate game on Howrah Bridge that runs in real time with [three.js](https://github.com/mrdoob/three.js) (MIT). The bridge is generated from code. The taxi, lamps, clay pot, its broken pieces and the baked light were made in Blender. Add `?q=0`, `?q=1` or `?q=2` to the address to choose low, medium or high graphics.
